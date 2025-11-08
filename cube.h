@@ -47,7 +47,7 @@ namespace ose4g{
             // the 6 faces of the cube
             Face front, back, left, right, up, down;
 
-            // map that maps the facebame to the actual face array
+            // map that maps the facename to the actual face array
             std::unordered_map<FaceName, Face&> faceMap;
 
             // vector that maps a facename to the list of sticker faces that surround it and rotate with it. 
@@ -64,10 +64,13 @@ namespace ose4g{
             // does an action on the cube
             void doMove(const std::string& move);
 
+            // serializes a specific face to a string
+            std::string serializeFace(FaceName facename);
+
         public:
             Cube();
             // draws a single face of the cube
-            void drawFace(FaceName& face) const;
+            void drawFace(FaceName face) const;
 
             // given a string of moves in Cube notation, it rotates the cube.
             void doMoves(const std::string& moves);
@@ -77,6 +80,9 @@ namespace ose4g{
 
             // sets the cube to default solved state
             void reset();
+            
+            // represents the current cube state as a string
+            std::string serialize();
     };
 
     // uses ansi code to draw a color for the cube sticker

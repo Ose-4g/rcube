@@ -42,7 +42,14 @@ namespace ose4g{
         // rotate the sides on the border of face.
 
         auto belt = faceBorderMap[faceName];
+
+        // if it is a clockwise turn, a face takes the color of the element 3 steps behind it. 
+        // if anticlockwise, -3 steps
+        // if double move, 6 steps.
         int steps = direction == CLOCKWISE ? 3 : direction == ANTICLOCKWISE ? -3 : 6;
+
+        // the rotation is done using swaps to conserve space. 
+        // these are the number of swaps required depending on the direction.
         int swaps = direction == DOUBLE ? 6  : 9;
 
         int start = 0;
@@ -162,7 +169,7 @@ namespace ose4g{
     }
 
 
-    void Cube::drawFace(FaceName& facename) const {
+    void Cube::drawFace(FaceName facename) const {
         for(auto &row: faceMap.at(facename))
         {
             drawRow(row);
